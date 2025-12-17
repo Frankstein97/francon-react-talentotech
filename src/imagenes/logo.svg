@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" fill="none">
+  <!-- Hoja Abstracta -->
+  <path d="M50 20C50 20 20 40 20 60C20 80 40 90 60 90C80 90 90 70 90 50C90 30 70 10 50 20Z" fill="#4ade80"/>
+  <path d="M50 20C50 20 60 50 60 90" stroke="#1a2c24" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M60 50L80 40" stroke="#1a2c24" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M55 65L75 60" stroke="#1a2c24" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  
+  <!-- Texto Vivero (Blanco para fondo oscuro) -->
+  <text x="100" y="55" font-family="Arial, sans-serif" font-weight="bold" font-size="38" fill="#f8fafc">Vivero</text>
+  
+  <!-- Texto Sur (Verde Accent) -->
+  <text x="225" y="55" font-family="Arial, sans-serif" font-weight="bold" font-size="38" fill="#4ade80">Sur</text>
+  
+  <!-- Slogan pequeño -->
+  <text x="105" y="80" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8" letter-spacing="2">PASIÓN BOTÁNICA</text>
+</svg>

@@ -1,107 +1,48 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Link, Outlet, useParams, useNavigate, Navigate } from 'react-router-dom';
+import './styles/darkboostrap.css';
+import Header from './componentes/Header';
+import Footer from './componentes/Footer';
+import ProductoDetalle from './paginas/ProductoDetalle';
+import { StrictMode} from 'react';
+import { AuthProvider} from './context/AuthContext';
+import Ingresa from './paginas/Ingresa';
+import  Inicio from './paginas/Inicio';
+import  Productos from './paginas/Productos';
+import ProtectedRoute from './componentes/ProtectedRoute.jsx'
+import { CarritoProvider } from './context/CarritoContext';
+import {BrowserRouter, Routes, Route } from 'react-router-dom'
+import Administracion from './paginas/Administracion.jsx';
+import  Carrito from './paginas/Carrito';
+import NotFound from './paginas/NotFound.jsx';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
-import Layout from './components/Layout';
-import HomePage from './pages/HomePage';
-import ContactPage from './pages/ContactPage';
-import LoginPage from './pages/LoginPage';
-import ProductDetailPage from './pages/ProductDetailPage';
-import RutaProtegida from './components/auth/RutaProtegida';
-import DashboardPage from './pages/DashboardPage';
-import NotFoundPage from './pages/NotFoundPage'
-import CartPage from './components/cart/CartPage'
-
-function App() {
-  const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-
-  const API_URL = 'https://fakestoreapi.com/products';
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await fetch(API_URL);
-        if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
-        const data = await response.json();
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProducts();
-  }, []);
-
-  const handleAddToCart = (productToAdd) => {
-    setCart(prevCart => [...prevCart, productToAdd]);
-    console.log("Producto agregado:", productToAdd.title);
-  };
-  
-  const handleLogin = () => {
-    setIsLoggedIn(true);
-  };
-
+// Header, pages and rutes
+function App()  {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          
-          <Route 
-            index 
-            element={
-              <HomePage 
-                products={products}
-                loading={loading}
-                error={error}
-                onAddToCart={handleAddToCart}
-              />
-            } 
-          />
-          <Route 
-            path="productos" 
-            element={
-              <HomePage 
-                products={products}
-                loading={loading}
-                error={error}
-                onAddToCart={handleAddToCart}
-              />
-            } 
-          />
-          <Route path="contacto" element={<ContactPage />} />
-          <Route 
-            path="login" 
-            element={<LoginPage onLogin={handleLogin} />} 
-          />
-          <Route 
-            path="producto/:id" 
-            element={
-              <ProductDetailPage 
-                products={products} 
-                onAddToCart={handleAddToCart} 
-              />
-            } 
-          />
-          <Route 
-            path="carrito"
-            element={<CartPage cartItems={cart} />}
-          />
-          
-          <Route element={<RutaProtegida isLoggedIn={isLoggedIn} />}>
-            <Route path="dashboard" element={<DashboardPage />} />
-          </Route>
+    <>
+        <StrictMode>
+          <AuthProvider>
+          <CarritoProvider> 
+            <BrowserRouter > 
+                  <Header/>
+                  <div>
+                    <Routes>
+                      <Route  path="/" element={ <Inicio/>}/>
+                      <Route  path="/productos" element={ <Productos/>}/>
+                      <Route path="/productos/:id" element={<ProductoDetalle />} /> 
+                      <Route  path="/ingresa" element= { <Ingresa/> } />
+                      <Route  path="/carrito" element={ <ProtectedRoute soloUser={true}>  <Carrito/>  </ProtectedRoute>  }/>
+                      <Route  path="/administracion" element={<ProtectedRoute soloAdmin={true}>  <Administracion/> </ProtectedRoute>}/>
+                      <Route path="/*" element={<NotFound />} /> 
+                    </Routes>
+                  </div>
+                  <Footer/>
+              </BrowserRouter>
+          </CarritoProvider>
+          </AuthProvider>
+        </StrictMode>
 
-          <Route path="*" element={<NotFoundPage />} />
-
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
+    </>
+  )
 }
 
-export default App;
+export default App
